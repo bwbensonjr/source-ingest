@@ -63,7 +63,7 @@ def is_decorative_url(src):
     haystack = (parsed.netloc + parsed.path).lower()
     if any(marker in haystack for marker in _AVATAR_MARKERS):
         return True
-    # `s=64`, `s=80`, … are GitHub avatar render sizes; small means chrome.
+    # `s=64`, `s=80`, ... are GitHub avatar render sizes; small means chrome.
     for part in parsed.query.split("&"):
         if part.startswith("s="):
             value = part[2:]

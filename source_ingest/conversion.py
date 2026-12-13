@@ -26,7 +26,7 @@ GHOSTSCRIPT_TIMEOUT = 300
 # text extractor can recover characters from it: extraction yields glyph *names*,
 # which for TeX-produced documents are `/NNN` decimal character codes. The output
 # parses as Markdown but is not prose. Measured on two real papers, the ratio of
-# such tokens separates cleanly — 0.02 for a good twin, 0.96 for an unusable one —
+# such tokens separates cleanly - 0.02 for a good twin, 0.96 for an unusable one -
 # so the threshold sits between with wide margin on both sides.
 _GLYPH_CODE_TOKEN = re.compile(r"^(?:/\d{1,3})+$")
 GLYPH_CODE_RATIO_LIMIT = 0.25
@@ -244,14 +244,14 @@ def _reject_unrecoverable_glyph_codes(markdown):
 
     Old `dvips` output built on bitmap fonts converts to a PDF with no usable text
     encoding, and extraction yields `/65/98/115` where "Abs" belongs. Such a twin
-    parses fine and is worthless, and `raw/` is immutable — so this refuses before
+    parses fine and is worthless, and `raw/` is immutable - so this refuses before
     the write rather than leaving something unusable that nothing may repair.
     """
     ratio = _glyph_code_ratio(markdown)
     if ratio > GLYPH_CODE_RATIO_LIMIT:
         raise ConversionError(
             f"converted text is {ratio:.0%} unresolved glyph codes (e.g. `/65/98`), "
-            "so the source has no recoverable text layer — its PostScript uses "
+            "so the source has no recoverable text layer - its PostScript uses "
             "bitmap fonts. Convert it by hand and queue the result as a local file."
         )
 

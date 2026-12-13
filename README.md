@@ -4,7 +4,19 @@ Convert web pages, PDFs, PostScript, YouTube transcripts, and supported local fi
 
 ## Install
 
-Install a release wheel into a Python project with `uv add ./dist/source_ingest-0.1.0-py3-none-any.whl`. For a standalone command, install the wheel with `uv tool install ./dist/source_ingest-0.1.0-py3-none-any.whl`.
+Install the tagged release into a Python project with:
+
+```bash
+uv add git+https://github.com/bwbensonjr/source-ingest --tag v0.1.0
+```
+
+Install the standalone command with:
+
+```bash
+uv tool install git+https://github.com/bwbensonjr/source-ingest@v0.1.0
+```
+
+Prebuilt wheels are available from the [GitHub releases](https://github.com/bwbensonjr/source-ingest/releases).
 
 For development from this checkout, run `uv sync --locked`, then `uv run pytest`. Build a wheel with `uv build --wheel`.
 
@@ -22,7 +34,7 @@ By default, stdout contains only the Markdown body. `--format json` produces one
 
 `--canonical` prints the source identity without fetching content. In JSON mode it prints a `source` field. It normalizes YouTube video URLs and returns other inputs as given.
 
-Images are downloaded only on request and only for eligible web content converted by Jina Reader. `--assets-dir` writes to the supplied directory and makes links relative to the working directory. Save redirected Markdown in that directory or preserve the same relative layout. JSON output includes the image report. Markdown mode writes the report to stderr.
+Images are downloaded only on request and only for eligible web content converted by Jina Reader. `--assets-dir` writes to the supplied directory and makes links relative to the working directory. Redirect Markdown to a file in the working directory so those links resolve. JSON output includes the image report. Markdown mode writes the report to stderr.
 
 ## Python
 

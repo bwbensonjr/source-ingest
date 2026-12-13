@@ -3,7 +3,7 @@
 Classifies a source as one of five routes. A YouTube URL is recognized by host
 before any network request. Fetched content type takes
 precedence over the file extension, so a URL that resolves to a PDF is routed
-to Docling even if its path does not end in `.pdf` — except for a compression
+to Docling even if its path does not end in `.pdf` - except for a compression
 envelope, whose content type describes the wrapper rather than the payload and
 so cannot decide a route.
 """
